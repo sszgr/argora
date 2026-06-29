@@ -1,0 +1,24 @@
+services:
+  argora:
+    build:
+      context: .
+      dockerfile: Dockerfile.runtime
+    image: argora:runtime
+    ports:
+      - "8080:8080"
+      - "${ARGORA_PREVIEW_PORT_START:-18080}-${ARGORA_PREVIEW_PORT_END:-18120}:${ARGORA_PREVIEW_PORT_START:-18080}-${ARGORA_PREVIEW_PORT_END:-18120}"
+    volumes:
+      - "${ARGORA_PROJECT_DIR:-.}:/workspace"
+      - "argora-home:/argora-home"
+      - "argora-codex:/root/.codex"
+      - "argora-claude:/root/.claude"
+    environment:
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      ARGORA_PREVIEW_PORT_START: "${ARGORA_PREVIEW_PORT_START:-18080}"
+      ARGORA_PREVIEW_PORT_END: "${ARGORA_PREVIEW_PORT_END:-18120}"
+
+volumes:
+  argora-home:
+  argora-codex:
+  argora-claude:

@@ -1,0 +1,114 @@
+# ---------------------------------------------------------------------------
+# VCS and local repository metadata
+# ---------------------------------------------------------------------------
+.git
+.gitignore
+
+# ---------------------------------------------------------------------------
+# Argora local state
+# ---------------------------------------------------------------------------
+# Never send local run artifacts, worktrees, prompts, reports, or memory state
+# into a Docker build context.
+.argora/
+.argora
+.argora.json
+.tmp-test-home/
+
+# ---------------------------------------------------------------------------
+# Agent CLI state and local agent instructions
+# ---------------------------------------------------------------------------
+.claude/
+.codex/
+AGENTS.md
+AGNETS.md
+CLAUDE.md
+
+# ---------------------------------------------------------------------------
+# Internal planning documents
+# ---------------------------------------------------------------------------
+docs/internal/
+
+# ---------------------------------------------------------------------------
+# Go build, test, coverage, and workspace files
+# ---------------------------------------------------------------------------
+# The source-build Dockerfile compiles from Go source. The runtime Dockerfile
+# needs only bin/argora-linux-amd64, which is explicitly re-included below.
+/bin/
+!/bin/
+/bin/*
+!/bin/argora-linux-amd64
+/dist/
+/build/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.prof
+.coverprofile
+coverage/
+coverage.txt
+coverage.html
+go.work
+go.work.sum
+/argora
+/argora-linux-amd64
+
+# ---------------------------------------------------------------------------
+# Frontend dependencies, generated assets, and test artifacts
+# ---------------------------------------------------------------------------
+node_modules/
+web/node_modules/
+web/.vite/
+web/.cache/
+web/.eslintcache
+web/.turbo/
+web/.next/
+web/dist/
+web/coverage/
+web/playwright-report/
+web/test-results/
+web/tsconfig*.tsbuildinfo
+.playwright-cli/
+test-results/
+playwright-report/
+*.webm
+*.mp4
+trace.zip
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------------------------------------------------------------------------
+# Temporary files, archives, and local logs
+# ---------------------------------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.log
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# ---------------------------------------------------------------------------
+# Local environment and secrets
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# ---------------------------------------------------------------------------
+# Editor and OS files
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
