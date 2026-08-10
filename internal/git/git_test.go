@@ -155,7 +155,7 @@ func TestBranchHelpers(t *testing.T) {
 	}
 	run(t, repo, "git", "add", ".")
 	run(t, repo, "git", "commit", "-m", "branch change")
-	run(t, repo, "git", "checkout", "master")
+	run(t, repo, "git", "checkout", "main")
 
 	files, err := BranchChangedFiles(t.Context(), repo, branch)
 	if err != nil {
@@ -409,7 +409,7 @@ func TestMergeBranchMergesFinalBranch(t *testing.T) {
 	}
 	run(t, repo, "git", "add", ".")
 	run(t, repo, "git", "commit", "-m", "final")
-	run(t, repo, "git", "checkout", "master")
+	run(t, repo, "git", "checkout", "main")
 
 	commit, err := MergeBranch(t.Context(), repo, "argora/run-1/final", "argora: submit run-1")
 	if err != nil {
@@ -453,7 +453,7 @@ func TestMergeBranchReturnsConflictAndAborts(t *testing.T) {
 	}
 	run(t, repo, "git", "add", ".")
 	run(t, repo, "git", "commit", "-m", "final shared")
-	run(t, repo, "git", "checkout", "master")
+	run(t, repo, "git", "checkout", "main")
 	if err := os.WriteFile(filepath.Join(repo, "shared.txt"), []byte("main\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -539,7 +539,7 @@ func TestCommitAllSkipsEmptyCommit(t *testing.T) {
 func makeRealRepo(t *testing.T) string {
 	t.Helper()
 	repo := t.TempDir()
-	run(t, repo, "git", "init")
+	run(t, repo, "git", "init", "--initial-branch=main")
 	run(t, repo, "git", "config", "user.email", "test@example.com")
 	run(t, repo, "git", "config", "user.name", "Test User")
 	if err := os.WriteFile(filepath.Join(repo, "file.txt"), []byte("initial\n"), 0o644); err != nil {

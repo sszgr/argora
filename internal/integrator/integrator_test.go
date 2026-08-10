@@ -122,7 +122,7 @@ func TestPrepareListsCommittedTaskFiles(t *testing.T) {
 	}
 	run(t, repo, "git", "add", ".")
 	run(t, repo, "git", "commit", "-m", "argora: complete task-001")
-	run(t, repo, "git", "checkout", "master")
+	run(t, repo, "git", "checkout", "main")
 
 	result, err := Prepare(t.Context(), Options{
 		Project:      registry.Project{ID: "argora", RepoPath: repo},
@@ -181,14 +181,14 @@ func TestPrepareBlocksOnCherryPickConflict(t *testing.T) {
 	}
 	run(t, repo, "git", "add", ".")
 	run(t, repo, "git", "commit", "-m", "argora: complete task-001 attempt 1")
-	run(t, repo, "git", "checkout", "master")
+	run(t, repo, "git", "checkout", "main")
 	run(t, repo, "git", "checkout", "-b", "argora/run-1/task-002")
 	if err := os.WriteFile(filepath.Join(repo, "shared.txt"), []byte("task two\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	run(t, repo, "git", "add", ".")
 	run(t, repo, "git", "commit", "-m", "argora: complete task-002 attempt 1")
-	run(t, repo, "git", "checkout", "master")
+	run(t, repo, "git", "checkout", "main")
 
 	result, err := Prepare(t.Context(), Options{
 		Project:      registry.Project{ID: "argora", RepoPath: repo},
@@ -231,14 +231,14 @@ func TestPrepareRepairsCherryPickConflict(t *testing.T) {
 	}
 	run(t, repo, "git", "add", ".")
 	run(t, repo, "git", "commit", "-m", "argora: complete task-001 attempt 1")
-	run(t, repo, "git", "checkout", "master")
+	run(t, repo, "git", "checkout", "main")
 	run(t, repo, "git", "checkout", "-b", "argora/run-1/task-002")
 	if err := os.WriteFile(filepath.Join(repo, "shared.txt"), []byte("task two\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	run(t, repo, "git", "add", ".")
 	run(t, repo, "git", "commit", "-m", "argora: complete task-002 attempt 1")
-	run(t, repo, "git", "checkout", "master")
+	run(t, repo, "git", "checkout", "main")
 
 	repairs := 0
 	result, err := Prepare(t.Context(), Options{
@@ -349,7 +349,7 @@ func writeReview(t *testing.T, record runpkg.Record, taskID, verdict string) {
 func makeIntegratorRepo(t *testing.T) string {
 	t.Helper()
 	repo := t.TempDir()
-	run(t, repo, "git", "init")
+	run(t, repo, "git", "init", "--initial-branch=main")
 	run(t, repo, "git", "config", "user.email", "test@example.com")
 	run(t, repo, "git", "config", "user.name", "Test User")
 	if err := os.WriteFile(filepath.Join(repo, "README.md"), []byte("# Test\n"), 0o644); err != nil {

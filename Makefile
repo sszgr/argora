@@ -1,5 +1,6 @@
 GO ?= go
 NPM ?= npm
+BASH ?= bash
 BIN ?= argora
 CMD ?= ./cmd/argora
 PKG ?= ./...
@@ -16,7 +17,7 @@ DOCKER_IMAGE ?= argora:local
 RUNTIME_IMAGE ?= argora:runtime
 LDFLAGS ?= -s -w -X 'argora/internal/cli.Version=$(VERSION)' -X 'argora/internal/cli.Commit=$(COMMIT)' -X 'argora/internal/cli.BuildTime=$(BUILD_TIME)'
 
-.PHONY: help fmt test vet lint web-install web-test web-build check build build-one build-cross release docker-build docker-runtime-build run web tidy clean
+.PHONY: help fmt test vet lint web-install web-test web-build check build build-one build-cross release-check release-smoke release-version-check release docker-build docker-runtime-build run web tidy clean
 
 help:
 	@echo "Targets:"
@@ -31,7 +32,10 @@ help:
 	@echo "  make build                - build local binary to ./$(OUT_DIR)"
 	@echo "  make build-one            - build one platform (PLATFORM=os/arch or GOOS/GOARCH)"
 	@echo "  make build-cross          - cross-compile for PLATFORMS to ./$(DIST_DIR)"
-	@echo "  make release              - clean + web-build + build-cross"
+	@echo "  make release-check        - run release checks, metadata check, and deterministic smoke"
+	@echo "  make release-smoke        - run deterministic owner-gated release smoke"
+	@echo "  make release-version-check - verify release metadata in argora version"
+	@echo "  make release              - release-check + clean + web-build + build-cross"
 	@echo "  make docker-build         - build Dockerfile image"
 	@echo "  make docker-runtime-build - build Dockerfile.runtime image"
 	@echo "  make run                  - run Argora CLI (ARGS='...')"
@@ -66,6 +70,11 @@ web-build:
 	@$(NPM) --prefix web run build
 
 check: test lint web-test web-build
+
+release-check:
+	@$(MAKE) check
+	@$(MAKE) release-version-check
+	@$(MAKE) release-smoke
 
 build:
 	@mkdir -p "$(OUT_DIR)"
@@ -105,7 +114,13 @@ build-cross:
 		CGO_ENABLED=0 GOOS="$$os" GOARCH="$$arch" $(GO) build -ldflags "$(LDFLAGS)" -o "$$out" $(CMD); \
 	done
 
-release: clean web-build build-cross
+release-smoke:
+	@$(BASH) scripts/release-smoke.sh
+
+release-version-check:
+	@VERSION="$(VERSION)" $(BASH) scripts/release-version-check.sh
+
+release: release-check clean web-build build-cross
 
 docker-build:
 	@docker build \
